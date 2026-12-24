@@ -6,7 +6,7 @@
 /*   By: donghank <donghank@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/26 13:29:35 by donghank          #+#    #+#             */
-/*   Updated: 2024/07/24 13:36:47 by donghank         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:26:12 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static ssize_t	read_files(int fd, char **buffer)
 	ssize_t	byte;
 	char	*tmp_buffer;
 
-	tmp = (char *)malloc(sizeof(char) * (BUFFER_SIZE + 2));
+	tmp = (char *)malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!tmp)
 		return (-1);
 	byte = read(fd, tmp, BUFFER_SIZE);
@@ -96,17 +96,3 @@ char	*get_next_line(int fd)
 	}
 	return (get_line(fd, buffer));
 }
-
-/*
-int	main(void)
-{
-	int		fd1;
-	char	*line1;
-	fd1 = open("ds.txt", O_RDONLY);
-	line1 = get_next_line(fd1);
-	printf("%s\n", line1);
-	free(line1);
-	close (fd1);
-	return (0);
-}
-*/
